@@ -616,9 +616,8 @@ dialog::backdrop {
   *,
   *:before {
     transition: none !important;
-    scale: 1 !important;
-    transform: none;
   }
+  button:active, a:active { scale: 1; }
   .case:hover .art:before,
   .case:hover .art img {
     transform: none;
