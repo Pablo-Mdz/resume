@@ -204,6 +204,30 @@ h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.65rem 1.5rem;
 }
+.project-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.project-card:has(.case[hidden]) {
+  display: none;
+}
+.project-card .live-demo {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  background: white;
+  color: #141416;
+  gap: 0.45em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding-inline: 1.1em;
+  box-shadow: 0 2px 8px #0002;
+}
+.project-card .live-demo:is(:hover, :focus-visible) {
+  background: #e8f2ff;
+  color: #064d96;
+}
 .case {
   text-align: left;
   display: flex;

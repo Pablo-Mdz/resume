@@ -10,25 +10,34 @@ const slug = (title: string) => 'project-' + title.toLowerCase().normalize('NFD'
   <h2 id="projectTitle">Projects</h2>
   <div class="cards" id="grid">
     {projects.map((p, i) => (
-      <button class="case" data-id={i} data-slug={slug(p.title)}
-        data-extra={i >= featured ? '' : undefined} hidden={i >= featured}
-        aria-haspopup="dialog" aria-labelledby={'name-'+i} aria-describedby={'desc-'+i}>
-        {p.cover ? (
-          <span class="art duo" data-cover={p.cover} aria-hidden="true"></span>
-        ) : (
-          <span class="art">
-            <Image src={p.image} widths={[440, 768, 1080]}
-              sizes="(max-width:610px) 89vw, (max-width:930px) 44vw, (max-width:1340px) 29vw, 368px"
-              alt="" loading={i < featured ? 'eager' : 'lazy'} quality={85} />
+      <div class="project-card">
+        <button class="case" data-id={i} data-slug={slug(p.title)}
+          data-extra={i >= featured ? '' : undefined} hidden={i >= featured}
+          aria-haspopup="dialog" aria-labelledby={'name-'+i} aria-describedby={'desc-'+i}>
+          {p.cover ? (
+            <span class="art duo" data-cover={p.cover} aria-hidden="true"></span>
+          ) : (
+            <span class="art">
+              <Image src={p.image} widths={[440, 768, 1080]}
+                sizes="(max-width:610px) 89vw, (max-width:930px) 44vw, (max-width:1340px) 29vw, 368px"
+                alt="" loading={i < featured ? 'eager' : 'lazy'} quality={85} />
+            </span>
+          )}
+          <span class="name">
+            <span id={'name-'+i} translate="no">{p.title}</span>
+            <span class="round"><svg class="ico" aria-hidden="true"><use href="#plus" /></svg></span>
           </span>
+          <span id={'desc-'+i} class="summary">{p.cardText ?? p.kind}</span>
+          <span class="tools" translate="no">{p.cardTech ?? p.stack.slice(0,3).join(' · ')}</span>
+        </button>
+        {p.demoHref && (
+          <a class="pill live-demo" href={p.demoHref} target="_blank" rel="noopener noreferrer"
+            aria-label={'Live Demo of '+p.title+' (opens in a new tab)'}>
+            Live Demo
+            <svg class="ico" aria-hidden="true"><use href="#out" /></svg>
+          </a>
         )}
-        <span class="name">
-          <span id={'name-'+i} translate="no">{p.title}</span>
-          <span class="round"><svg class="ico" aria-hidden="true"><use href="#plus" /></svg></span>
-        </span>
-        <span id={'desc-'+i} class="summary">{p.cardText ?? p.kind}</span>
-        <span class="tools" translate="no">{p.cardTech ?? p.stack.slice(0,3).join(' · ')}</span>
-      </button>
+      </div>
     ))}
   </div>
   <button class="all" aria-controls="grid" aria-expanded="false">
@@ -43,6 +52,13 @@ const slug = (title: string) => 'project-' + title.toLowerCase().normalize('NFD'
       <img width={p.image.width} height={p.image.height} src={p.image.src} alt={p.title+' screenshot'} />
       {p.detailText && <p>{p.detailText}</p>}
       <p class="stack" translate="no">{p.stack.join(' · ')}</p>
+      {p.demoHref && (
+        <a class="pill" href={p.demoHref} target="_blank" rel="noopener noreferrer"
+          aria-label={'Live Demo of '+p.title+' (opens in a new tab)'}>
+          Live Demo
+          <svg class="ico" aria-hidden="true"><use href="#out" /></svg>
+        </a>
+      )}
       {p.href && (
         <a class="pill" href={p.href} target="_blank" rel="noopener">
           {p.href.includes('github.com') ? 'View on GitHub' : 'View project'}

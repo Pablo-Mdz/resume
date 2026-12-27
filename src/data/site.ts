@@ -55,6 +55,7 @@ export interface Project {
   cover?: 'crew' | 'dresscode';
   image: ImageMetadata;
   href?: string;
+  demoHref?: string;
 }
 
 export const projects: Project[] = [
@@ -79,6 +80,7 @@ export const projects: Project[] = [
     detailText:
       'For event quotes, I separated pricing from text generation. The app calculates amounts from the club’s rates. Claude drafts the email in the customer’s language, and staff review it before sending.',
     cover: 'crew',
+    demoHref: '/demo/4padel-crew/',
     categories: ['ai', 'web', 'uxui'],
     image: padelCrew,
   },
