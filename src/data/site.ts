@@ -48,6 +48,11 @@ export interface Project {
   stack: string[];
   /** One or two lines shown on the card. */
   summary?: string;
+  cardText?: string;
+  cardTech?: string;
+  detailTitle?: string;
+  detailText?: string;
+  cover?: 'crew' | 'dresscode';
   image: ImageMetadata;
   href?: string;
 }
@@ -55,42 +60,122 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: '4PADEL Crew',
-    kind: 'AI inbox assistant · padel club',
-    categories: ['ai', 'web', 'uxui'],
-    stack: ['Next.js', 'TypeScript', 'Claude API', 'Supabase', 'Gmail API', 'Google Drive API', 'Vercel'],
+    kind: 'Club operations platform',
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Claude API',
+      'Supabase',
+      'Gmail API',
+      'Google Drive API',
+      'Vercel',
+    ],
+    cardText:
+      'I built this app on my own. At 4PADEL Berlin, 10 people use it daily for shifts, emails and events.',
+    cardTech: 'Next.js · Supabase · Claude API',
+    detailTitle: 'Running a club from one app',
     summary:
-      'Internal tool my team at the club uses every day to answer customer email. It syncs the shared Gmail inbox, translates each message into German, English or Spanish and drafts three replies grounded in a staff-editable knowledge base. Staff edit in any language and the reply goes out in the customer’s. Weekly PDF reports are generated automatically.',
+      'I designed and built 4PADEL Crew independently. Ten people at our Berlin club use it daily to coordinate shifts, reply to customers in three languages and prepare event quotes. Managers can also review staff reports and track court occupancy.',
+    detailText:
+      'For event quotes, I separated pricing from text generation. The app calculates amounts from the club’s rates. Claude drafts the email in the customer’s language, and staff review it before sending.',
+    cover: 'crew',
+    categories: ['ai', 'web', 'uxui'],
     image: padelCrew,
   },
   {
     title: 'DressCode',
     kind: 'AI personal stylist · wardrobe PWA',
-    categories: ['ai', 'web', 'uxui'],
-    stack: ['React', 'TypeScript', 'Firebase', 'Cloud Functions', 'Claude API', 'PWA', 'ONNX Runtime Web'],
+    stack: [
+      'React',
+      'TypeScript',
+      'Firebase',
+      'Cloud Functions',
+      'Claude API',
+      'PWA',
+      'ONNX Runtime Web',
+    ],
+    cardText:
+      'A mobile stylist that builds outfits from your own wardrobe and plans what to pack for the weather.',
+    cardTech: 'React · Firebase · ONNX Runtime',
+    detailTitle: 'Outfits from clothes you already own',
     summary:
-      'An app I built to organise my wardrobe: photograph each garment once and get outfits for any occasion, trip plans with live weather, and a buy-or-skip verdict while shopping. The styling runs on a fashion-expert skill I wrote, and outputs only reference garments I actually own.',
-    image: dresscode,
+      'I built a mobile web app that turns wardrobe photos into an inventory. It removes the background on the device, then tags each piece by color, season and formality.',
+    detailText:
+      'An outfit recommendation has to match items in the user’s wardrobe. For travel, I combined those items with the destination forecast to create daily looks and a packing list without duplicates.',
+    cover: 'dresscode',
     href: 'https://github.com/Pablo-Mdz/DressCode',
+    categories: ['ai', 'web', 'uxui'],
+    image: dresscode,
   },
   {
-    title: 'Padel Team Challenge',
+    title: 'Personal Trainer',
+    kind: 'Gym logger with AI coach',
+    stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Edge Functions', 'Claude API'],
+    cardText:
+      'A workout tracker with an AI coach that adapts its advice to your goals and recent training sessions.',
+    cardTech: 'React · PostgreSQL · Supabase',
+    detailTitle: 'Workout history that informs the next session',
+    summary:
+      'I built a mobile-first workout tracker that preserves an active session across screens. I can log a full exercise in one tap and review progress over time.',
+    detailText:
+      'A Supabase Edge Function sends the coach a profile, routines and the five most recent sessions. PostgreSQL row-level security keeps each account’s training data separate.',
+    categories: ['ai', 'web', 'mobile'],
+    image: personalTrainer,
+  },
+  {
+    title: 'Padel Tournaments',
     kind: 'Live tournament scoring · 4PADEL Berlin',
-    categories: ['web', 'uxui'],
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind', 'Vitest', 'PWA', 'BroadcastChannel API'],
+    cardText:
+      'Staff enter scores on a tablet. Players see live standings on their phones and the club TV.',
+    cardTech: 'React · TypeScript · Vitest',
+    detailTitle: 'One scorekeeper, three screens',
     summary:
-      'A tournament app I built for team events at the club: one tablet at reception enters results while players and the club TV follow live standings. Offline-first with no backend — a pure TypeScript ranking engine with tie-breakers, local-first state and cross-screen sync, covered by 27 unit tests.',
+      'I built this live scoring app for tournaments at 4PADEL Berlin. Staff enter scores on a tablet, players follow standings on their phones and the club TV shows a dedicated display.',
+    detailText:
+      'I isolated scoring and tie-break rules in a TypeScript engine with Vitest tests. The app saves changes locally so the scorekeeper can keep working without a connection.',
+    href: 'https://github.com/Pablo-Mdz/padel-Tournaments',
+    categories: ['web', 'uxui'],
     image: padelTeamChallenge,
-    href: 'https://claude.ai/artifact/2mq9ZsXNVi99zRDX7GD8yj',
   },
   {
-    title: 'Alfayata Masónica',
-    kind: 'AI-powered catalog & CMS',
-    categories: ['ai', 'web'],
-    stack: ['React 19', 'Vite', 'Firebase', 'Vercel Functions', 'Claude API', 'Gemini', 'Tailwind'],
+    title: 'Camino Vivo',
+    kind: 'Personal journey · travels & recipes',
+    stack: [
+      'React',
+      'TypeScript',
+      'Firebase',
+      'Netlify Functions',
+      'Claude API',
+      'Puppeteer',
+      'i18next',
+    ],
+    cardText: 'A travel site in three languages that turns handwritten recipes into editable drafts.',
+    cardTech: 'React · Firebase · Claude API',
+    detailTitle: 'From handwritten recipes to editable drafts',
     summary:
-      'Catalog and admin panel for an artisan Masonic tailor. A multi-model AI pipeline turns phone snapshots into studio-quality product photos: Claude plans the shot, Gemini renders it, and Claude reviews the result against the original before it goes live.',
-    image: alfayataMasonica,
+      'I designed a trilingual travel and cooking site with a custom publishing tool. An editor can upload a handwritten recipe, review the extracted ingredients and steps, then publish it.',
+    detailText:
+      'I put image processing behind a serverless function that verifies the user’s token and requests structured recipe data from Claude. I prerendered the public pages for search engines.',
+    href: 'https://caminovivo.es',
+    categories: ['ai', 'web'],
+    image: caminoVivo,
+  },
+  {
+    title: 'Arreos Masónicos',
+    kind: 'AI-powered catalog & CMS',
+    stack: ['React 19', 'Vite', 'Firebase', 'Vercel Functions', 'Claude API', 'Gemini', 'Tailwind'],
+    cardText:
+      'A tailor’s catalog that uses AI to create product images and compare them with the originals.',
+    cardTech: 'React · Claude API · Gemini',
+    detailTitle: 'A catalog for a specialist tailor',
+    summary:
+      'I built Alfayata Masónica for a maker of handcrafted Masonic regalia in Mendoza. The admin panel turns phone photos into consistent catalog images.',
+    detailText:
+      'I connected two models in a review process. Claude prepares a shot description, Gemini produces the image, and Claude compares it with the original before publication.',
     href: 'https://alfayatamasonicamdz.vercel.app/',
+    categories: ['ai', 'web'],
+    image: alfayataMasonica,
   },
   {
     title: 'Trabibi',
@@ -101,25 +186,6 @@ export const projects: Project[] = [
       'A pocket interpreter for travelling in Egypt. Speak Spanish and get Egyptian Arabic in script, phonetics and audio; let the other person answer in Arabic and read it back in Spanish. Includes a turn-based conversation mode and an offline phrasebook.',
     image: trabibi,
     href: 'https://github.com/Pablo-Mdz/trabibi',
-  },
-  {
-    title: 'Personal Trainer',
-    kind: 'Gym logger with AI coach',
-    categories: ['ai', 'web', 'mobile'],
-    stack: ['React', 'TypeScript', 'Supabase', 'Edge Functions', 'Claude Haiku 4.5', 'Tailwind', 'Recharts'],
-    summary:
-      'A mobile-first gym logger I use daily. One tap logs a whole exercise, an in-progress session survives navigation, and a Claude-powered coach answers using my recent training history. Each Google account’s data is isolated with Postgres row-level security.',
-    image: personalTrainer,
-  },
-  {
-    title: 'Camino Vivo',
-    kind: 'Personal journey · travels & recipes',
-    categories: ['ai', 'web'],
-    stack: ['React', 'TypeScript', 'Firebase', 'Netlify Functions', 'Claude API', 'Puppeteer', 'i18next'],
-    summary:
-      'My travel and cooking site with a custom admin CMS in Spanish, English and German. Photos of handwritten recipe notebooks go to a token-verified serverless function where Claude vision fills a strict JSON schema, returning an editable recipe. Prerendered for SEO.',
-    image: caminoVivo,
-    href: 'https://caminovivo.es',
   },
   {
     title: 'Catering Manager',
@@ -219,49 +285,42 @@ export interface TimelineItem {
 
 export const experience: TimelineItem[] = [
   {
-    date: 'Aug 2025 — Present',
     title: 'Deputy Manager',
     place: '4PADEL Berlin Reinickendorf',
-    text: 'Operational management of a six-court indoor padel club: staff management and shift planning, conflict resolution, and organising corporate and private events. I handle customer communication in German, English and Spanish — bookings, cancellations and refunds — and build AI tools for the club’s daily work, like an assistant that drafts customer replies from the club’s own policies.',
+    text: 'I oversee the club’s day-to-day operations and manage the team. I also develop internal software that automates reporting and helps staff handle customer requests and event bookings.',
+    date: 'Aug 2025 – Present',
   },
   {
-    date: 'May 2023 — Present',
-    title: 'Volunteer Teacher (Front-End)',
+    title: 'Volunteer Front-End Teacher',
     place: 'ReDI School of Digital Integration',
-    text: 'Empowered diverse students in HTML5/CSS3 fundamentals. Collaborated with a multicultural teaching team, fostering inclusive learning environments.',
+    text: 'I teach HTML and CSS through hands-on projects in a multicultural classroom.',
+    date: 'May 2023 – Present',
   },
   {
-    date: '2009 — 2021',
-    title: 'Chef de Cuisine & Private Catering',
-    place: 'Germany · Brazil · Mexico · France · Argentina',
-    text: 'Head Chef in multicultural teams across several countries. Led diverse culinary teams, fostering collaboration and creativity, and designed menus tailored to local tastes and dietary needs.',
+    title: 'Head Chef',
+    place: 'Restaurants and private catering',
+    text: 'I led kitchen teams in Germany, Brazil, Mexico, France and Argentina.',
+    date: '2009 – 2021',
   },
 ];
-
 export const education: TimelineItem[] = [
   {
+    title: 'Mobile Developer',
+    place: 'IHK Südthüringen',
+    text: 'Professional qualification awarded after a project presentation and technical interview.',
     date: 'Sep 2024',
-    title: 'Mobile Developer Certification IHK (Android & iOS)',
-    place: 'IHK — Industrie- und Handelskammer',
-    text: 'Official certification as a mobile developer for Android and iOS, focused on MVVM architecture, Kotlin and Swift.',
   },
   {
-    date: 'Aug 2023 — Aug 2024',
-    title: 'Mobile Developer Weiterbildung (Android / iOS)',
+    title: 'Mobile App Development',
     place: 'Syntax Institut',
-    text: 'One-year full-time training (2,300 teaching units) in mobile development with Kotlin and Swift, MVVM, Room, Retrofit and Firebase, including a two-month UX/UI module: user research, wireframing and Figma prototyping.',
+    text: 'One year of full-time training in iOS and Android development. I designed interfaces in Figma and built native apps with Swift and Kotlin.',
+    date: 'Aug 2023 – Aug 2024',
   },
   {
-    date: 'Sep — Dec 2022',
-    title: 'Full Stack Web Development Bootcamp',
+    title: 'Web Development Bootcamp',
     place: 'Ironhack',
-    text: 'Full-stack development with the MERN stack (MongoDB, Express.js, React, Node.js) through real-world, collaborative projects.',
-  },
-  {
-    date: 'Jul 2022',
-    title: 'JavaScript Development Course',
-    place: 'Udemy',
-    text: 'Core JavaScript concepts, frameworks and best practices, with practical exercises and projects.',
+    text: 'Full-time bootcamp focused on building full-stack web applications with React, Node.js, Express and MongoDB.',
+    date: 'Oct 2022 – Dec 2022',
   },
 ];
 
