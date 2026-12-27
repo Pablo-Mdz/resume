@@ -63,6 +63,16 @@ export const projects: Project[] = [
     image: padelCrew,
   },
   {
+    title: 'DressCode',
+    kind: 'AI personal stylist · wardrobe PWA',
+    categories: ['ai', 'web', 'uxui'],
+    stack: ['React', 'TypeScript', 'Firebase', 'Cloud Functions', 'Claude API', 'PWA', 'ONNX Runtime Web'],
+    summary:
+      'An app I built to organise my wardrobe: photograph each garment once and get outfits for any occasion, trip plans with live weather, and a buy-or-skip verdict while shopping. The styling runs on a fashion-expert skill I wrote, and outputs only reference garments I actually own.',
+    image: dresscode,
+    href: 'https://github.com/Pablo-Mdz/DressCode',
+  },
+  {
     title: 'Padel Team Challenge',
     kind: 'Live tournament scoring · 4PADEL Berlin',
     categories: ['web', 'uxui'],
@@ -110,16 +120,6 @@ export const projects: Project[] = [
       'My travel and cooking site with a custom admin CMS in Spanish, English and German. Photos of handwritten recipe notebooks go to a token-verified serverless function where Claude vision fills a strict JSON schema, returning an editable recipe. Prerendered for SEO.',
     image: caminoVivo,
     href: 'https://caminovivo.es',
-  },
-  {
-    title: 'DressCode',
-    kind: 'AI personal stylist · wardrobe PWA',
-    categories: ['ai', 'web', 'uxui'],
-    stack: ['React', 'TypeScript', 'Firebase', 'Cloud Functions', 'Claude API', 'PWA', 'ONNX Runtime Web'],
-    summary:
-      'An app I built to organise my wardrobe: photograph each garment once and get outfits for any occasion, trip plans with live weather, and a buy-or-skip verdict while shopping. The styling runs on a fashion-expert skill I wrote, and outputs only reference garments I actually own.',
-    image: dresscode,
-    href: 'https://github.com/Pablo-Mdz/DressCode',
   },
   {
     title: 'Catering Manager',
